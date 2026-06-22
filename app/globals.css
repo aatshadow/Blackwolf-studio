@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BLACK WOLF STUDIO — "Imperial Obsidian" design system
+   ============================================================ */
+
+@theme {
+  /* Surfaces */
+  --color-obsidian: #06070a;
+  --color-ink: #0a0c11;
+  --color-graphite: #11141b;
+  --color-smoke: #1a1e27;
+  --color-line: rgba(201, 169, 106, 0.14);
+
+  /* Signature metallic gold */
+  --color-gold: #c9a96a;
+  --color-gold-bright: #e0c181;
+  --color-gold-deep: #8b7340;
+
+  /* Live / system electric blue (reserved for "active" states only) */
+  --color-electric: #3b82f6;
+  --color-electric-bright: #60a5fa;
+
+  /* Ink */
+  --color-bone: #f4ecd8;
+  --color-pearl: #eef1f6;
+  --color-mist: #aab1c0;
+  --color-faint: #6c7486;
+
+  /* Signal */
+  --color-up: #8fb77a;
+  --color-down: #d4614a;
+
+  /* Type */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-lux: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto; /* Lenis handles smoothness */
+  background: var(--color-obsidian);
+}
+
+body {
+  background: var(--color-obsidian);
+  color: var(--color-pearl);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11", "tnum" 0;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  body { cursor: auto; }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-obsidian);
+}
+
+/* ---- Typographic helpers ---- */
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.gold-foil {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold-deep) 0%,
+    var(--color-gold-bright) 38%,
+    #fff6df 50%,
+    var(--color-gold-bright) 62%,
+    var(--color-gold-deep) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 7s linear infinite;
+}
+
+@keyframes foil {
+  to { background-position: 220% center; }
+}
+
+.metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d9e2 45%, #888f9d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: var(--color-obsidian); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-gold-deep), var(--color-gold));
+  border-radius: 99px;
+  border: 2px solid var(--color-obsidian);
+}
+
+/* ---- Grain ---- */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(6) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3%, -4%); }
+  30% { transform: translate(2%, -6%); }
+  50% { transform: translate(-4%, 3%); }
+  70% { transform: translate(3%, 5%); }
+  90% { transform: translate(-2%, 2%); }
+}
+
+/* ---- Ambient halos ---- */
+.halo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ---- Hairline divider ---- */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.pulse-dot { animation: pulse-dot 1.8s var(--ease-out-expo) infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain { display: none; }
+}
