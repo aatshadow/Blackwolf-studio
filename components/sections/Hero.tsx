@@ -10,22 +10,22 @@ const HeroScene = dynamic(() => import("../three/HeroScene"), { ssr: false });
 
 const COPY = {
   es: {
-    eyebrow: "Black Wolf Studio · Diseño + Desarrollo + IA",
+    eyebrow: "Black Wolf Studio · Consultoría tecnológica",
     line1: "Construimos productos",
     line2: "digitales que parecen",
     accent: "de otro mundo.",
-    sub: "Webs de lujo, plataformas SaaS y apps con IA para empresas que no se conforman con lo normal. Diseño cinemático, ingeniería real, conversión medible.",
-    scroll: "Desliza para ver el trabajo",
-    secondary: "Ver el trabajo",
+    sub: "Somos las personas que convierten tu idea en la web o la app que tu negocio necesita. Diseño con alma, ingeniería de verdad y un trato cercano de principio a fin.",
+    scroll: "Desliza para explorar",
+    secondary: "Explorar",
   },
   en: {
-    eyebrow: "Black Wolf Studio · Design + Development + AI",
+    eyebrow: "Black Wolf Studio · Technology consulting",
     line1: "We build digital",
     line2: "products that look",
     accent: "out of this world.",
-    sub: "Luxury websites, SaaS platforms and AI apps for companies that refuse the ordinary. Cinematic design, real engineering, measurable conversion.",
-    scroll: "Scroll to see the work",
-    secondary: "See the work",
+    sub: "We're the people who turn your idea into the website or app your business needs. Design with soul, real engineering and a close, human partnership from start to finish.",
+    scroll: "Scroll to explore",
+    secondary: "Explore",
   },
 };
 
@@ -45,7 +45,7 @@ export default function Hero() {
       />
       <div
         className="halo"
-        style={{ bottom: "2%", right: "8%", width: 420, height: 420, background: "var(--color-electric)", opacity: 0.28 }}
+        style={{ bottom: "2%", right: "8%", width: 420, height: 420, background: "#c98a56", opacity: 0.24 }}
       />
 
       {/* 3D scene */}
@@ -106,7 +106,7 @@ export default function Hero() {
         >
           <BookButton size="lg" />
           <a
-            href="#trabajo"
+            href="#contenido"
             className="rounded-full border border-line px-7 py-4 text-sm text-pearl transition-colors hover:border-gold/50 hover:text-gold"
           >
             {t.secondary}
@@ -116,7 +116,7 @@ export default function Hero() {
 
       {/* scroll indicator */}
       <motion.a
-        href="#trabajo"
+        href="#contenido"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.6, duration: 1 }}

@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Compass, Clapperboard, Cpu, Rocket } from "lucide-react";
+import { Compass, Clapperboard, Cpu, Rocket, ArrowUpRight } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
 import MaskText from "@/components/ui/MaskText";
+import Modal from "@/components/ui/Modal";
+import { EXAMPLES, DeliverableTag } from "./process-examples";
 import { useLang } from "@/lib/lang";
 
 const COPY = {
@@ -14,6 +16,8 @@ const COPY = {
     intro:
       "Un proceso de cuatro fases pensado para moverse rápido sin perder el nivel. Cada entrega es navegable, medible y tuya.",
     durationLabel: "duración",
+    seeExample: "Ver ejemplo",
+    deliverableLabel: "Qué recibes",
     steps: [
       {
         n: "01",
@@ -46,6 +50,8 @@ const COPY = {
     intro:
       "A four-phase process built to move fast without dropping the bar. Every deliverable is navigable, measurable and yours.",
     durationLabel: "duration",
+    seeExample: "See example",
+    deliverableLabel: "What you get",
     steps: [
       {
         n: "01",
@@ -83,6 +89,10 @@ export default function Process() {
 
   const gridRef = useRef<HTMLDivElement>(null);
   const lineInView = useInView(gridRef, { once: true, amount: 0.3 });
+
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const active = openIdx !== null ? EXAMPLES[openIdx] : null;
+  const activeStep = openIdx !== null ? t.steps[openIdx] : null;
 
   return (
     <Section
@@ -163,11 +173,46 @@ export default function Process() {
                 Icon={Icon}
                 index={i}
                 durationLabel={t.durationLabel}
+                seeExample={t.seeExample}
+                accent={EXAMPLES[i].accent}
+                onOpen={() => setOpenIdx(i)}
               />
             );
           })}
         </ol>
       </div>
+
+      {/* Example pop-up */}
+      <Modal
+        open={openIdx !== null}
+        onClose={() => setOpenIdx(null)}
+        accent={active?.accent ?? "#c9a96a"}
+      >
+        {active && activeStep && (
+          <div className="p-6 md:p-8">
+            <header>
+              <span
+                className="font-mono text-[0.66rem] uppercase tracking-[0.22em]"
+                style={{ color: active.accent }}
+              >
+                {activeStep.n} · {t.deliverableLabel}
+              </span>
+              <h3 className="mt-2 font-serif text-2xl font-light tracking-tight text-pearl md:text-3xl">
+                {activeStep.title}
+              </h3>
+              <p className="mt-3 max-w-xl">
+                <DeliverableTag accent={active.accent}>
+                  {active.deliverable[lang]}
+                </DeliverableTag>
+              </p>
+            </header>
+
+            <div className="mt-6">
+              <active.Body lang={lang} />
+            </div>
+          </div>
+        )}
+      </Modal>
     </Section>
   );
 }
@@ -177,11 +222,17 @@ function Step({
   Icon,
   index,
   durationLabel,
+  seeExample,
+  accent,
+  onOpen,
 }: {
   step: { n: string; title: string; desc: string; duration: string };
   Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   index: number;
   durationLabel: string;
+  seeExample: string;
+  accent: string;
+  onOpen: () => void;
 }) {
   const ref = useRef<HTMLLIElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
@@ -190,7 +241,17 @@ function Step({
   return (
     <motion.li
       ref={ref}
-      className="group relative flex gap-6 pl-0 md:block md:gap-0 md:pl-0"
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      aria-label={`${step.title} — ${seeExample}`}
+      className="group relative flex cursor-pointer gap-6 rounded-2xl pl-0 outline-none transition-colors focus-visible:ring-1 focus-visible:ring-gold/50 md:block md:gap-0 md:pl-0"
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
@@ -240,6 +301,21 @@ function Step({
           <span className="font-mono text-[0.7rem] tracking-wide text-gold">
             {step.duration}
           </span>
+        </div>
+
+        {/* see-example affordance */}
+        <div className="mt-4 flex items-center gap-1.5 text-sm font-medium">
+          <span
+            className="transition-colors duration-300"
+            style={{ color: accent }}
+          >
+            {seeExample}
+          </span>
+          <ArrowUpRight
+            size={15}
+            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            style={{ color: accent }}
+          />
         </div>
       </div>
     </motion.li>

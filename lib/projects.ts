@@ -275,6 +275,77 @@ export const SHOWCASE: Project[] = [
   },
 ];
 
+/** Real, live applications in production — the vertical "Nuestras aplicaciones"
+ *  section. Each card links straight to the running app. Edit names / copy
+ *  freely; the login-gated ones simply open the app. */
+export type App = {
+  name: string;
+  /** Live URL. Omit for apps with no public site yet (renders "coming soon"). */
+  url?: string;
+  host?: string; // shown as the small visit label
+  category: { es: string; en: string };
+  desc: { es: string; en: string };
+  stack: string[];
+  accent: string; // per-card accent color
+  /** Optional demo video. Paste an .mp4 URL or a YouTube/Vimeo link — the card
+   *  shows a "Ver vídeo" button that opens it in a player modal. */
+  video?: string;
+};
+
+export const APPS: App[] = [
+  {
+    name: "APEX Closers",
+    url: "https://democlosers.apex-aio.com/landing-page-179711",
+    host: "apex-aio.com",
+    category: {
+      es: "Plataforma para closers de alto ticket",
+      en: "Platform for high-ticket closers",
+    },
+    desc: {
+      es: "Registra tus llamadas automáticamente, te da feedback en tiempo real con IA y construye un portafolio de ventas verificable para cerrar más y mejores acuerdos.",
+      en: "Automatically logs your calls, gives real-time AI feedback and builds a verifiable sales portfolio to close more and better deals.",
+    },
+    stack: ["IA", "Voz", "CRM"],
+    accent: "#F4D35E",
+  },
+  {
+    name: "Cargonex",
+    url: "https://web.cargonex.co/",
+    host: "web.cargonex.co",
+    category: { es: "Logística & freight tech", en: "Logistics & freight tech" },
+    desc: {
+      es: "Plataforma logística de extremo a extremo con cotizador inteligente y gestión de operaciones DDP.",
+      en: "End-to-end logistics platform with smart quoting and DDP operations management.",
+    },
+    stack: ["Next.js", "IA", "Logística"],
+    accent: "#16A9BE",
+    // video: "https://…",  ← pega aquí el vídeo demo
+  },
+  {
+    name: "Black Wolf Central",
+    url: "https://central.blackwolfsec.io/blackwolfsec",
+    host: "central.blackwolfsec.io",
+    category: { es: "Centro de operaciones", en: "Operations hub" },
+    desc: {
+      es: "El centro de mando interno de Black Wolf: operaciones, clientes y proyectos en un solo panel.",
+      en: "Black Wolf's internal command center: operations, clients and projects in a single hub.",
+    },
+    stack: ["Next.js", "Supabase"],
+    accent: "#E0C181",
+  },
+  {
+    name: "Black Wolf Sec",
+    // No public site yet — card shows "coming soon" and does not link anywhere.
+    category: { es: "Ciberseguridad", en: "Cybersecurity" },
+    desc: {
+      es: "Plataforma de ciberseguridad: monitorización, gestión y respuesta para proteger tu negocio.",
+      en: "Cybersecurity platform: monitoring, management and response to protect your business.",
+    },
+    stack: ["Seguridad", "Monitorización"],
+    accent: "#60A5FA",
+  },
+];
+
 /** Compact archive — proof of breadth (35 products shipped). */
 export const ARCHIVE: { name: string; tag: { es: string; en: string } }[] = [
   { name: "Black Wolf Corporate", tag: { es: "Web corporativa", en: "Corporate site" } },

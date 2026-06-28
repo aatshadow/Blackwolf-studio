@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
+import BookingCalendar from "@/components/ui/BookingCalendar";
+import { BOOKING_URL } from "@/lib/config";
 import { useLang } from "@/lib/lang";
 
 const C = {
@@ -181,7 +183,10 @@ export default function Booking() {
           </div>
         </div>
 
-        {/* right — form card */}
+        {/* right — live calendar (if configured) or qualifying form */}
+        {BOOKING_URL ? (
+          <BookingCalendar url={BOOKING_URL} />
+        ) : (
         <div
           className="relative rounded-3xl border border-line bg-ink/60 p-6 backdrop-blur-xl md:p-9"
           style={{ boxShadow: "0 40px 120px -40px rgba(0,0,0,0.7)" }}
@@ -342,6 +347,7 @@ export default function Booking() {
             )}
           </AnimatePresence>
         </div>
+        )}
       </div>
     </section>
   );

@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/lib/lang";
+import Nav from "@/components/Nav";
+import Cursor from "@/components/ui/Cursor";
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import Grain from "@/components/ui/Grain";
+import Ambient from "@/components/ui/Ambient";
+import StickyCTA from "@/components/ui/StickyCTA";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -62,7 +68,15 @@ export default function RootLayout({
       className={`${fraunces.variable} ${interTight.variable} ${jetbrains.variable}`}
     >
       <body>
-        <LangProvider>{children}</LangProvider>
+        <LangProvider>
+          <SmoothScroll />
+          <Cursor />
+          <Grain />
+          <Ambient />
+          <Nav />
+          <StickyCTA />
+          {children}
+        </LangProvider>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import WolfMark from "./ui/WolfMark";
@@ -8,10 +9,9 @@ import BookButton from "./ui/BookButton";
 import { useLang } from "@/lib/lang";
 
 const LINKS = [
-  { id: "trabajo", es: "Trabajo", en: "Work" },
-  { id: "capacidades", es: "Qué hacemos", en: "Capabilities" },
-  { id: "proceso", es: "Proceso", en: "Process" },
-  { id: "estudio", es: "Estudio", en: "Studio" },
+  { href: "/apps", es: "Apps", en: "Apps" },
+  { href: "/webs", es: "Webs", en: "Webs" },
+  { href: "/about", es: "Estudio", en: "About" },
 ];
 
 export default function Nav() {
@@ -31,7 +31,7 @@ export default function Nav() {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 2.3, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="fixed inset-x-0 top-0 z-[75] flex justify-center px-4 pt-4"
       >
         <nav
@@ -41,22 +41,22 @@ export default function Nav() {
               : "border border-transparent"
           }`}
         >
-          <a href="#top" className="flex items-center gap-2.5 text-gold">
+          <Link href="/" className="flex items-center gap-2.5 text-gold">
             <WolfMark size={26} />
             <span className="font-serif text-lg tracking-tight text-pearl">
               Black Wolf <span className="text-gold">Studio</span>
             </span>
-          </a>
+          </Link>
 
           <div className="hidden items-center gap-8 lg:flex">
             {LINKS.map((l) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
+              <Link
+                key={l.href}
+                href={l.href}
                 className="text-sm text-mist transition-colors hover:text-pearl"
               >
                 {lang === "es" ? l.es : l.en}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -101,17 +101,20 @@ export default function Nav() {
             </div>
             <div className="mt-16 flex flex-1 flex-col gap-2">
               {LINKS.map((l, i) => (
-                <motion.a
-                  key={l.id}
-                  href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
+                <motion.div
+                  key={l.href}
                   initial={{ y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.15 + i * 0.07 }}
-                  className="font-serif text-5xl font-light tracking-tight text-pearl"
                 >
-                  {lang === "es" ? l.es : l.en}
-                </motion.a>
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className="font-serif text-5xl font-light tracking-tight text-pearl"
+                  >
+                    {lang === "es" ? l.es : l.en}
+                  </Link>
+                </motion.div>
               ))}
             </div>
             <div onClick={() => setOpen(false)}>

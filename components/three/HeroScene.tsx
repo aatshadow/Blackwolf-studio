@@ -106,12 +106,17 @@ function Dust() {
 function Rig() {
   const { camera, pointer } = useThree();
   const scroll = useRef(0);
-  useFrame(() => {
+  useFrame((_, dt) => {
     if (typeof window !== "undefined") {
       scroll.current = window.scrollY / (window.innerHeight || 1);
     }
-    camera.position.x += (pointer.x * 0.9 - camera.position.x) * 0.04;
-    camera.position.y += (-pointer.y * 0.6 - scroll.current * 1.6 - camera.position.y) * 0.04;
+    // Frame-rate-independent exponential damping → identical, fluid easing
+    // whether the display runs at 60Hz or 120Hz.
+    const a = 1 - Math.exp(-5 * Math.min(dt, 0.1));
+    const targetX = pointer.x * 0.9;
+    const targetY = -pointer.y * 0.6 - scroll.current * 1.6;
+    camera.position.x += (targetX - camera.position.x) * a;
+    camera.position.y += (targetY - camera.position.y) * a;
     camera.lookAt(0, 0, 0);
   });
   return null;
@@ -127,7 +132,7 @@ export default function HeroScene() {
     >
       <ambientLight intensity={0.25} />
       <pointLight position={[6, 6, 6]} intensity={120} color={GOLD_BRIGHT} />
-      <pointLight position={[-7, -3, 4]} intensity={70} color="#3b82f6" />
+      <pointLight position={[-7, -3, 4]} intensity={70} color="#d98a4f" />
       <pointLight position={[0, 4, -6]} intensity={40} color="#ffffff" />
 
       <Float speed={1.4} rotationIntensity={0.5} floatIntensity={0.7}>
