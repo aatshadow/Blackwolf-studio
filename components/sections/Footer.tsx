@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import WolfMark from "../ui/WolfMark";
 import BookButton from "../ui/BookButton";
 import MaskText from "../ui/MaskText";
@@ -29,17 +30,17 @@ export default function Footer() {
         <div className="mt-24 rule-gold opacity-40" />
 
         <div className="flex flex-col items-center justify-between gap-8 py-10 md:flex-row">
-          <a href="#top" className="flex items-center gap-2.5 text-gold">
+          <Link href="/" className="flex items-center gap-2.5 text-gold">
             <WolfMark size={26} />
             <span className="font-serif text-lg text-pearl">
               Black Wolf <span className="text-gold">Studio</span>
             </span>
-          </a>
+          </Link>
 
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-mist">
-            <a href="#trabajo" className="transition-colors hover:text-gold">{es ? "Trabajo" : "Work"}</a>
-            <a href="#capacidades" className="transition-colors hover:text-gold">{es ? "Qué hacemos" : "Capabilities"}</a>
-            <a href="#proceso" className="transition-colors hover:text-gold">{es ? "Proceso" : "Process"}</a>
+            <Link href="/apps" className="transition-colors hover:text-gold">Apps</Link>
+            <Link href="/webs" className="transition-colors hover:text-gold">Webs</Link>
+            <Link href="/about" className="transition-colors hover:text-gold">{es ? "Estudio" : "About"}</Link>
             <a href="mailto:alex.ceo@blackwolfsec.io" className="transition-colors hover:text-gold">
               alex.ceo@blackwolfsec.io
             </a>

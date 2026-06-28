@@ -5,12 +5,12 @@
    ============================================================ */
 
 @theme {
-  /* Surfaces */
-  --color-obsidian: #06070a;
-  --color-ink: #0a0c11;
-  --color-graphite: #11141b;
-  --color-smoke: #1a1e27;
-  --color-line: rgba(201, 169, 106, 0.14);
+  /* Surfaces — warm espresso blacks (not cold blue-black) */
+  --color-obsidian: #0a0705;
+  --color-ink: #120d09;
+  --color-graphite: #1c1610;
+  --color-smoke: #2a2118;
+  --color-line: rgba(201, 169, 106, 0.16);
 
   /* Signature metallic gold */
   --color-gold: #c9a96a;
@@ -21,11 +21,11 @@
   --color-electric: #3b82f6;
   --color-electric-bright: #60a5fa;
 
-  /* Ink */
-  --color-bone: #f4ecd8;
-  --color-pearl: #eef1f6;
-  --color-mist: #aab1c0;
-  --color-faint: #6c7486;
+  /* Ink — warm creams & taupes (not cold blue-greys) */
+  --color-bone: #f6efe0;
+  --color-pearl: #f3ece0;
+  --color-mist: #c2b6a4;
+  --color-faint: #8c7e6c;
 
   /* Signal */
   --color-up: #8fb77a;

@@ -1,7 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionTemplate,
+  type MotionValue,
+} from "framer-motion";
 import { SHOWCASE, projectText, type Project } from "@/lib/projects";
 import { useLang, type Lang } from "@/lib/lang";
 
@@ -142,12 +149,24 @@ export default function Showcase() {
     offset: ["start start", "end end"],
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${((n - 1) / n) * 100}%`]);
+  // Spring-smooth the raw scroll progress so the horizontal travel glides
+  // instead of tracking the wheel 1:1 (which reads as stiff/steppy).
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 26,
+    mass: 0.35,
+    restDelta: 0.0005,
+  });
+
+  const travel = ((n - 1) / n) * 100;
+  const xPct = useTransform(smooth, [0, 1], [0, -travel]);
+  const x = useMotionTemplate`${xPct}%`;
 
   const stops = SHOWCASE.map((_, i) => i / (n - 1));
-  const bg = useTransform(scrollYProgress, stops, SHOWCASE.map((p) => p.palette.bg)) as MotionValue<string>;
-  const haloColor = useTransform(scrollYProgress, stops, SHOWCASE.map((p) => p.palette.accent)) as MotionValue<string>;
-  const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const bg = useTransform(smooth, stops, SHOWCASE.map((p) => p.palette.bg)) as MotionValue<string>;
+  const haloColor = useTransform(smooth, stops, SHOWCASE.map((p) => p.palette.accent)) as MotionValue<string>;
+  const progressPct = useTransform(smooth, [0, 1], [0, 100]);
+  const progress = useMotionTemplate`${progressPct}%`;
 
   return (
     <section id="trabajo" ref={ref} style={{ height: `${n * 90}vh` }} className="relative">
@@ -172,7 +191,7 @@ export default function Showcase() {
         </div>
 
         {/* track */}
-        <motion.div style={{ x }} className="relative z-10 flex h-full">
+        <motion.div style={{ x, willChange: "transform" }} className="relative z-10 flex h-full">
           {SHOWCASE.map((p) => (
             <Panel key={p.id} p={p} lang={lang} />
           ))}
